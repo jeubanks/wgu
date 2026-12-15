@@ -9,6 +9,7 @@ overview page, under its "## Contents" heading. Progress is saved in the browser
 only, under "<course>-progress".
 """
 import json
+import posixpath
 import re
 import sys
 from fnmatch import fnmatch
@@ -71,7 +72,10 @@ def on_page_content(html, page, **kwargs):
     # Only the overview and the counted pages: other pages may reuse labels.
     if course is None or not (name == course.progress_overview or fnmatch(name, course.progress_pages)):
         return html
+    # Part URLs are relative to the course folder; base gets there from this page
+    # ("" on c949/, whose overview is the course root; "../" on d427/exercises/).
+    base = posixpath.relpath(course.slug, page.url.rstrip("/") or ".")
     data = {"key": f"{course.storage}-progress", "overview": name == course.progress_overview,
-            "parts": _parts(course)}
+            "base": "" if base == "." else base + "/", "parts": _parts(course)}
     blob = json.dumps(data).replace("</", "<\\/")
     return html + f'\n<script type="application/json" id="ex-progress-data">{blob}</script>\n'
