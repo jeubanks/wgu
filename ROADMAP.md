@@ -38,6 +38,7 @@ Nothing here yet.
 
 ## Done
 
+- The site's own scripts and stylesheets load as `name.js?v=<content hash>` (hooks/asset_versions.py), so after a deploy a browser can't pair a fresh page with a cached script or the reverse. That mismatch made the C949 progress links come out as `undefined01-tracing-code/` for a few minutes after #81 (#PR)
 - C949 Contents: the progress list's chapter links went to /wgu/02-searching/ and 404ed, because they assumed the overview sits one folder deep like D427's. The hook now passes each page's path back to the course folder (#81)
 - C949 page 2: the binary search steps are a numbered list, one action per step, with **last index** in bold and explained as the length minus 1. About 30 other paragraphs that packed in several steps are now numbered steps, short lists, or a table: the sorts, tree and heap operations, BFS and DFS, linked lists and queues, probing and resizing, loop tracing, and the algorithms in Beyond the guide. A humanizer pass replaced metaphors and stock phrasings, mostly in C949 Key ideas, and fixed the D427 subquery Key idea, which was wrong for correlated subqueries (#80)
 - C949 2.1 asks why ignoring half the items is safe only in a sorted list, with wrong choices that are plainly wrong. The old choice A, about computing the middle index, could pass as correct (#79)
