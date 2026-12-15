@@ -164,7 +164,7 @@
       var row = document.createElement("div");
       row.className = "ex-progress-row";
       var name = document.createElement("a");
-      name.href = "../" + p.url;
+      name.href = DATA.base + p.url;
       name.textContent = p.title;
       var bar = document.createElement("progress");
       bar.max = p.labels.length;
@@ -192,7 +192,7 @@
     go.className = "ex-progress-next" + (next ? " md-button md-button--primary" : "");
     if (next) {
       // Anchors come from hooks/anchors.py: 7.3 -> #ex-7-3.
-      go.href = "../" + next.part.url + "#ex-" + next.label.toLowerCase().replace(".", "-");
+      go.href = DATA.base + next.part.url + "#ex-" + next.label.toLowerCase().replace(".", "-");
       go.textContent = (finished ? "Continue with " : "Start with ") + next.label + " →";
       go.setAttribute("aria-label", (finished ? "Continue with exercise " : "Start with exercise ") +
         next.label + ", in " + next.part.title);
@@ -216,7 +216,7 @@
       box.appendChild(title);
       missed.forEach(function (m, i) {
         var a = document.createElement("a");
-        a.href = "../" + m.part.url + "#ex-" + m.label.toLowerCase().replace(".", "-");
+        a.href = DATA.base + m.part.url + "#ex-" + m.label.toLowerCase().replace(".", "-");
         a.textContent = m.label;
         a.setAttribute("aria-label", "Review exercise " + m.label + ", in " + m.part.title);
         title.appendChild(a);
