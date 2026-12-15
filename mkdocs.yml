@@ -50,6 +50,7 @@ hooks:
   - hooks/page_footer.py
   - hooks/anchors.py
   - hooks/redirects.py
+  - hooks/asset_versions.py
 
 theme:
   name: material
