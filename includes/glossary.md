@@ -1,6 +1,6 @@
 *[DDL]: Data Definition Language: statements that create, change, or remove database objects (CREATE, ALTER, DROP, TRUNCATE).
 *[DML]: Data Manipulation Language: statements that work with the rows in tables (INSERT, UPDATE, DELETE, and often SELECT).
-*[DQL]: Data Query Language: SELECT. zyBooks files it separately; many sources group it with DML.
+*[DQL]: Data Query Language: SELECT. The course textbook files it separately; many sources group it with DML.
 *[PK]: Primary key: the column (or columns) whose value is different for every row and identifies it. Never NULL.
 *[FK]: Foreign key: a column that holds a value of another table's primary key, linking the two rows.
 *[CHECK]: CHECK constraint: a condition every row must meet, like CHECK (Price >= 0). A row that fails it is rejected.

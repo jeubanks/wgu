@@ -179,7 +179,7 @@ A **max-heap** is a complete binary tree where every parent is **≥** its child
 
 ### Stored in an array
 
-A complete tree has no gaps read level by level, so a heap is a plain array in that order, and parents and children are reached **by index** (some summaries say they aren't). zyBooks and this kit put the root at index 0; the course study guide puts it at 1.
+A complete tree has no gaps read level by level, so a heap is a plain array in that order, and parents and children are reached **by index** (some summaries say they aren't). The course textbook and this kit put the root at index 0; the course study guide puts it at 1.
 
 | From index i | Root at 0 (this kit) | Root at 1 |
 |---|---|---|

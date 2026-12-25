@@ -214,7 +214,7 @@ extra:
         05-searching-sorting.md: code/05-searching-sorting.md
         06-graphs.md: code/06-graphs.md
         07-tracing.md: code/07-tracing.md
-        # v5 restructure: the zyBooks-chapter pages were merged into topic pages.
+        # v5 restructure: the textbook-chapter pages were merged into topic pages.
         01-introduction.md: 05-adts.md
         02-lists.md: 06-lists-stacks-queues.md
         03-stacks-queues.md: 06-lists-stacks-queues.md

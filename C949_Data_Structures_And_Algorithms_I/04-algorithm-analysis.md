@@ -8,6 +8,19 @@ After this page you can:
 - Find the Big-O of loops and recursive code
 - Tell best, average, and worst case apart
 
+## Problems and algorithms
+
+A **computational problem** names three things: an input, a question about that input, and the output wanted. An **algorithm** is a list of steps that turns the input into that output.
+
+| Part | Example |
+|---|---|
+| Input | A list of numbers: 13, 7, 45, 92, 17 |
+| Question | Which number is the largest? |
+| Output | One number: 92 |
+| An algorithm | Remember the first number. Look at each of the others, and remember it instead if it's bigger. |
+
+Every step must be exact enough to follow without guessing, and the steps must come to an end. One problem can have several algorithms: linear search and binary search both find a key in a sorted list. Algorithm analysis is how you compare them.
+
 ## What Big-O measures
 
 **Big-O** describes how the work grows when the input grows. It ignores exact counts and keeps only the shape: O(n) means doubling the input roughly doubles the work, and O(n²) means doubling it roughly quadruples the work.
@@ -40,6 +53,12 @@ From slowest-growing (best) to fastest-growing (worst):
 *On the site, an interactive chart here plots each growth class as n grows.*
 
 </div>
+
+### Efficient algorithms
+
+An algorithm counts as **efficient** when its running time grows no faster than a polynomial in n: O(1), O(log n), O(n), O(n log n), O(n²), or n to any fixed power. O(2ⁿ) and O(n!) aren't efficient. For 60 items, n² is 3,600 steps, and 2ⁿ is more than a quintillion.
+
+Some problems have no known efficient algorithm. [Beyond the guide](beyond-the-guide.md#np-complete-problems) covers them.
 
 ## Best, average and worst case
 

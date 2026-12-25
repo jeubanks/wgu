@@ -138,7 +138,7 @@ How each sort works, and what causes its best and worst cases:
 - **Bubble:** swap neighbors that are out of order. Best case: a sorted list, with an early stop when a pass makes no swaps.
 - **Shell:** insertion sort on items a gap apart, with shrinking gaps. The average depends on the gaps; halving the gap each time can give the O(n²) worst case.
 - **Merge:** split in half, sort each half, then merge them.
-- **Quicksort:** partition around a pivot (zyBooks uses the middle element), then sort each side. Worst case: the pivot is always the smallest or largest item.
+- **Quicksort:** partition around a pivot (the course textbook uses the middle element), then sort each side. Worst case: the pivot is always the smallest or largest item.
 - **Heap sort:** build a max-heap, then remove the max n times.
 - **Counting:** count how many times each value occurs (k is the range of values), then place the items by their counts.
 - **Radix:** sort by one digit at a time, least significant first, into 10 buckets (k is the number of digits).
