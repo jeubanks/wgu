@@ -19,7 +19,34 @@ A **computational problem** names three things: an input, a question about that 
 | Output | One number: 92 |
 | An algorithm | Remember the first number. Look at each of the others, and remember it instead if it's bigger. |
 
-Every step must be exact enough to follow without guessing, and the steps must come to an end. One problem can have several algorithms: linear search and binary search both find a key in a sorted list. Algorithm analysis is how you compare them.
+One problem can have several algorithms: linear search and binary search both find a key in a sorted list. Algorithm analysis is how you compare them.
+
+### What every algorithm needs
+
+A list of steps counts as an algorithm when it has these six characteristics:
+
+- **Well-defined inputs:** it says exactly what it takes in. The same input always gives the same result.
+- **Well-defined outputs:** it says exactly what it produces, so you can check that the answer is right.
+- **Unambiguous:** each step has one meaning. "Sort the list somehow" isn't a step. "Swap the two items if the left one is bigger" is.
+- **Finite:** it stops after a limited number of steps. A loop that never ends isn't an algorithm.
+- **Language independent:** it's the steps, not the code. The same algorithm can be written as pseudocode, Python, or a flowchart.
+- **Effective and feasible:** every step can really be carried out, with the time and memory available.
+
+### Kinds of algorithms
+
+Algorithms are also grouped by how they attack a problem:
+
+| Kind | How it works | Where this guide uses it |
+|---|---|---|
+| **Brute force** | Tries every possibility, with no shortcut | [Linear search](02-searching.md#linear-search) checks every item |
+| **Divide and conquer** | Splits the problem, solves the parts, and combines the answers | [Merge sort](03-sorting.md#merge-sort), [quicksort](03-sorting.md#quicksort), [binary search](02-searching.md#binary-search) |
+| **Recursive** | Solves a problem by calling itself on a smaller one, down to a base case | [Tracing recursion](01-tracing-code.md#tracing-recursion) |
+| **Greedy** | Takes the choice that looks best right now and never goes back | [Greedy algorithms](beyond-the-guide.md#greedy-algorithms) |
+| **Dynamic programming** | Saves the answer to each smaller problem so it's worked out only once | [Dynamic programming](beyond-the-guide.md#dynamic-programming) |
+| **Backtracking** | Builds an answer one choice at a time, and undoes a choice that leads nowhere | [Recursive exploration](beyond-the-guide.md#recursive-exploration) makes choices the same way |
+| **Randomized** | Makes some choices at random, so no single input is always the worst case | Quicksort with a randomly chosen pivot |
+
+Searching and sorting algorithms are named for the job they do. Each one also belongs to a kind above.
 
 ## What Big-O measures
 
@@ -33,6 +60,13 @@ To get a Big-O from an exact count of steps:
 - **Drop constant factors.** 3n is O(n). A loop that runs n / 2 times is still O(n).
 - **Keep only the fastest-growing term.** 3n² + 5n + 2 is O(n²).
 - **Ignore the base of a log.** log₂ n and log₁₀ n differ by a constant factor, so both are O(log n).
+
+Big-O describes two costs:
+
+- **Time complexity** is how the number of steps grows as the input grows.
+- **Space complexity** is how the extra memory grows. It counts what the algorithm needs beyond the input itself.
+
+Merge sort is O(n log n) time and O(n) space, because merging needs a second list. Heap sort is O(n log n) time and O(1) space, because it rearranges the list it was given. When a question says only "complexity", it means time.
 
 ## Growth classes
 
