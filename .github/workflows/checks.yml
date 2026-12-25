@@ -30,6 +30,8 @@ jobs:
             requirements-docs.txt
             requirements-ci.txt
       - run: pip install -r requirements-docs.txt
+      # The trace recorder steps through code the same way on this Python.
+      - run: python3 scripts/check_traces.py
       - run: mkdocs build --strict
       - run: python3 scripts/check_links.py site
       # Every Try it box's solution still runs in SQLite, the way the browser runs it.

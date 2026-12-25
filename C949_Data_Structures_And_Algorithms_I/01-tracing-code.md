@@ -56,6 +56,30 @@ output total
 
 The output is 12. The body ran 3 times, but the condition was checked 4 times.
 
+Step through the same loop. Each press of **Next** runs one line:
+
+<!-- trace
+title: The while loop, one line at a time
+python:
+total = 0
+k = 1
+while k <= 7:
+    total = total + k
+    k = k + 3
+print(total)
+-->
+```
+total = 0
+k = 1
+while k <= 7
+   total = total + k
+   k = k + 3
+output total
+```
+
+*On the site, this box runs the code one line at a time and shows every variable after each line.*
+<!-- /trace -->
+
 ## Loop traces
 
 ### Nested loops
@@ -77,6 +101,22 @@ for i from 1 to 2
 | 2 | 2, 3 | 4, 6 |
 
 The output is 1, 2, 3, 4, 6. The inner loop runs 3 times, then 2.
+
+<!-- trace
+title: Nested loops: the inner loop restarts
+python:
+for i in range(1, 3):
+    for j in range(i, 4):
+        print(i * j)
+-->
+```
+for i from 1 to 2
+   for j from i to 3
+      output i * j
+```
+
+*On the site, this box runs the code one line at a time and shows every variable after each line.*
+<!-- /trace -->
 
 ### break and continue
 
@@ -101,6 +141,28 @@ for n from 1 to 8
 | 5 | `break` ends the loop, so 6, 7 and 8 never run |
 
 The output is 1, 3.
+
+<!-- trace
+title: break and continue
+python:
+for n in range(1, 9):
+    if n % 5 == 0:
+        break
+    if n % 2 == 0:
+        continue
+    print(n)
+-->
+```
+for n from 1 to 8
+   if n % 5 == 0
+      break
+   if n % 2 == 0
+      continue
+   output n
+```
+
+*On the site, this box runs the code one line at a time and shows every variable after each line.*
+<!-- /trace -->
 
 ## Tracing recursion
 
@@ -165,6 +227,27 @@ Factorial(3)   n = 3   waiting to compute 3 * Factorial(2)
 
 When the top call returns, its frame is removed and the call below carries on with the answer. So code **before** the recursive call runs on the way down, and code **after** it runs on the way back up, deepest call first.
 
+Watch the stack grow as the calls go down, then shrink as the answers come back:
+
+<!-- trace
+title: Factorial(3) on the call stack
+call: Factorial(3)
+python:
+def Factorial(n):
+    if n <= 1:
+        return 1
+    return n * Factorial(n - 1)
+-->
+```
+Factorial(n)
+   if n <= 1
+      return 1
+   return n * Factorial(n - 1)
+```
+
+*On the site, this box runs `Factorial(3)` one line at a time and draws the call stack after each line.*
+<!-- /trace -->
+
 ### The indented call list
 
 On a whiteboard:
@@ -219,6 +302,27 @@ Fib(1)=1  Fib(0)=0
 
 The left side finishes before the right side starts, and each node adds its two children. That's 9 calls, with `Fib(2)` worked out twice. The call count roughly doubles as n grows: O(2ⁿ) time, but only O(n) stack depth, since one path is on the stack at a time.
 
+Step through the smaller call `Fib(3)` and watch the left call finish before the right call starts:
+
+<!-- trace
+title: Fib(3): two calls per call
+call: Fib(3)
+python:
+def Fib(n):
+    if n <= 1:
+        return n
+    return Fib(n - 1) + Fib(n - 2)
+-->
+```
+Fib(n)
+   if n <= 1
+      return n
+   return Fib(n - 1) + Fib(n - 2)
+```
+
+*On the site, this box runs `Fib(3)` one line at a time and draws the call stack after each line.*
+<!-- /trace -->
+
 ### Infinite recursion and stack overflow
 
 If the calls never reach a base case, they never stop:
@@ -236,6 +340,138 @@ Each call's n is 3 less than the one before:
 - **From `Drop(5)`**, n goes 5, 2, −1, ... It jumps past 0 and never stops.
 
 Each call adds a frame, and running out of stack space is a **stack overflow**. Python stops at its recursion limit (usually 1000) and raises `RecursionError`. A base case of `if n <= 0` catches every path.
+
+## Trace it yourself
+
+No paper needed. Each box runs one line at a time and stops before every new value so you can work it out first. Use the Variables panel as your trace table. **Try other numbers** gives the same code with different values.
+
+### A while loop
+
+<!-- trace
+title: A while loop that counts down
+mode: practice
+variant: 20 -> 26; 6 -> 5
+variant: 20 -> 9; 6 -> 4
+python:
+n = 20
+count = 0
+while n > 0:
+    n = n - 6
+    count = count + 1
+print(count)
+-->
+```
+n = 20
+count = 0
+while n > 0
+   n = n - 6
+   count = count + 1
+output count
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
+
+### A for loop with an if
+
+<!-- trace
+title: A for loop that adds some values and subtracts others
+mode: practice
+variant: 5 -> 6; 3 -> 2
+variant: 5 -> 4; 3 -> 2
+python:
+total = 10
+for i in range(1, 5 + 1):
+    if i % 3 == 0:
+        total = total - i
+    else:
+        total = total + i
+print(total)
+-->
+```
+total = 10
+for i from 1 to 5
+   if i % 3 == 0
+      total = total - i
+   else
+      total = total + i
+output total
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
+
+### Nested loops
+
+<!-- trace
+title: An inner loop that depends on the outer loop
+mode: practice
+variant: 3 -> 4
+python:
+count = 0
+for i in range(1, 3 + 1):
+    for j in range(1, i + 1):
+        count = count + j
+print(count)
+-->
+```
+count = 0
+for i from 1 to 3
+   for j from 1 to i
+      count = count + j
+output count
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
+
+### Recursion
+
+<!-- trace
+title: A recursive sum
+mode: practice
+call: Total(4)
+variant: 4 -> 5
+variant: 4 -> 3
+python:
+def Total(n):
+    if n == 0:
+        return 0
+    return n + Total(n - 1)
+-->
+```
+Total(n)
+   if n == 0
+      return 0
+   return n + Total(n - 1)
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
+
+### Recursion with work on the way back
+
+<!-- trace
+title: A recursive function that halves its input
+mode: practice
+call: Halve(12)
+variant: 12 -> 20
+variant: 12 -> 9
+python:
+def Halve(n):
+    if n <= 1:
+        return 0
+    return 1 + Halve(n // 2)
+-->
+```
+Halve(n)
+   if n <= 1
+      return 0
+   return 1 + Halve(n // 2)
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
 
 ## Big-O summary
 
@@ -546,5 +782,38 @@ For more drills, see [Lesson 7: Tracing pseudocode](code/07-tracing.md) in Pract
   <summary>Answer</summary>
 
   - **D.** The output comes after the recursive call, so it runs on the way back up, deepest call first. A is the order if `output n` came before the call. B forgets the base case returns without output.
+
+  </details>
+
+- **1.9** Fill in the trace. Type each value.
+
+  ```
+  x = 3
+  steps = 0
+  while x < 20
+     x = x * 2
+     steps = steps + 1
+  output steps
+  ```
+
+  **a)** What do `x` and `steps` hold at the end of each pass?
+
+  | Pass | x | steps |
+  |---|---|---|
+  | 1 | | |
+  | 2 | | |
+  | 3 | | |
+
+  <!-- answer:1.9a table: 6; 1; 12; 2; 24; 3 -->
+
+  **b)** What is the output, and how many times is `x < 20` checked?
+
+  <!-- answer:1.9b blanks: Output => 3; Times checked => 4 -->
+
+  <details>
+  <summary>Answer</summary>
+
+  - **a)** x doubles each pass: 6, 12, 24. `steps` counts the passes: 1, 2, 3.
+  - **b)** The output is 3. The condition is checked 4 times: true for 3, 6 and 12, then false for 24.
 
   </details>

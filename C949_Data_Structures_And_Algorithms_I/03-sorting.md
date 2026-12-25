@@ -46,6 +46,28 @@ pass 2    4  8 17 29 42 11     swap 8 with 29
 
 **Best, average, worst:** O(n²) every time. It scans the whole unsorted part to be sure it found the smallest, even on sorted input.
 
+The code, running on the first four items:
+
+<!-- trace
+title: Selection sort in code
+call: selection_sort([29, 4, 17, 8])
+array: items
+pointers: i j smallest
+watch: i j smallest
+-->
+```python
+def selection_sort(items):
+    for i in range(len(items) - 1):
+        smallest = i                 # the clue: it remembers the smallest index
+        for j in range(i + 1, len(items)):
+            if items[j] < items[smallest]:
+                smallest = j
+        items[i], items[smallest] = items[smallest], items[i]   # one swap per pass
+```
+
+*On the site, this box runs selection sort one line at a time and shows every variable after each line.*
+<!-- /trace -->
+
 ## Insertion sort
 
 It works like sorting a hand of cards. The first item counts as sorted.
@@ -72,6 +94,29 @@ i = 2     4 17 29  8 42 11     17 stops at 4
 - **Best:** O(n), on sorted input: each item is compared once. Nearly sorted is close.
 - **Average and worst:** O(n²). Reversed input is worst: every item travels to the front.
 
+The code, running on the first four items:
+
+<!-- trace
+title: Insertion sort in code
+call: insertion_sort([29, 4, 17, 8])
+array: items
+pointers: i j
+watch: i j value
+-->
+```python
+def insertion_sort(items):
+    for i in range(1, len(items)):
+        value = items[i]
+        j = i - 1
+        while j >= 0 and items[j] > value:   # the clue: an inner while that walks left
+            items[j + 1] = items[j]
+            j -= 1
+        items[j + 1] = value
+```
+
+*On the site, this box runs insertion sort one line at a time and shows every variable after each line.*
+<!-- /trace -->
+
 ## Bubble sort
 
 1. Compare each pair of neighbors, from left to right, and swap them if they're out of order. That's one pass, and it carries the largest remaining item to the end.
@@ -90,6 +135,43 @@ pass 1     4 17  8 29 11 42     42 bubbled up
 - **Best:** O(n), only for the version that stops after a pass with no swaps. Without that check, O(n²) always.
 - **Average and worst:** O(n²).
 
+The code, running on the first four items:
+
+<!-- trace
+title: Bubble sort in code
+call: bubble_sort([29, 4, 17, 8])
+array: items
+pointers: j end
+watch: end j
+-->
+```python
+def bubble_sort(items):
+    for end in range(len(items) - 1, 0, -1):
+        for j in range(end):
+            if items[j] > items[j + 1]:      # the clue: it compares neighbors
+                items[j], items[j + 1] = items[j + 1], items[j]
+```
+
+*On the site, this box runs bubble sort one line at a time and shows every variable after each line.*
+<!-- /trace -->
+
+<details>
+<summary>The early-stop version</summary>
+
+```python
+def bubble_sort(items):
+    for end in range(len(items) - 1, 0, -1):
+        swapped = False
+        for j in range(end):
+            if items[j] > items[j + 1]:
+                items[j], items[j + 1] = items[j + 1], items[j]
+                swapped = True
+        if not swapped:                      # a pass with no swaps: already sorted
+            return
+```
+
+</details>
+
 ## Shell sort
 
 1. Insertion sort the items that are a **gap** apart.
@@ -99,6 +181,23 @@ pass 1     4 17  8 29 11 42     42 bubbled up
 This guide uses gaps that are powers of 2 minus 1, below the length (for 100 items: 63, 31, 15, 7, 3, 1).
 
 **Best** O(n log n) on sorted input; **average** about O(n^1.5), depending on the gaps; **worst** O(n²) with poor gaps.
+
+<details>
+<summary>Shell sort in code</summary>
+
+```python
+def shell_sort(items, gaps):                 # gaps like [3, 1], largest first
+    for gap in gaps:                         # the clue: a shrinking gap
+        for i in range(gap, len(items)):
+            value = items[i]
+            j = i - gap
+            while j >= 0 and items[j] > value:
+                items[j + gap] = items[j]    # insertion sort, but gap apart
+                j -= gap
+            items[j + gap] = value
+```
+
+</details>
 
 ## Quicksort
 
@@ -130,6 +229,47 @@ done      3  7 15 | 61 38 24 50   low passed high
 ```
 <!-- /figure -->
 
+The partition code, running on the same list:
+
+<!-- trace
+title: Quicksort's partition in code
+call: partition([24, 7, 61, 15, 38, 3, 50], 0, 6)
+array: items
+pointers: low high
+watch: pivot low high
+-->
+```python
+def partition(items, low, high):
+    pivot = items[(low + high) // 2]         # the clue: a pivot
+    while True:
+        while items[low] < pivot:
+            low += 1
+        while items[high] > pivot:
+            high -= 1
+        if low >= high:
+            return high
+        items[low], items[high] = items[high], items[low]
+        low += 1
+        high -= 1
+```
+
+*On the site, this box runs the partition one line at a time and shows every variable after each line.*
+<!-- /trace -->
+
+<details>
+<summary>The rest of quicksort</summary>
+
+```python
+def quicksort(items, low, high):
+    if low >= high:                          # 0 or 1 items: already sorted
+        return
+    split = partition(items, low, high)
+    quicksort(items, low, split)             # the clue: it sorts each side
+    quicksort(items, split + 1, high)
+```
+
+</details>
+
 - **Best and average:** O(n log n). Good pivots split near the middle: about log n levels of O(n) work.
 - **Worst:** O(n²), when every pivot is the smallest or largest value left, so each partition peels off one item. With a last-item pivot, sorted input does this.
 
@@ -153,6 +293,48 @@ sort halves     4 17 29 | 8 11 42
 merge           4  8 11 17 29 42
 ```
 <!-- /figure -->
+
+The merge step in code, joining the two sorted halves:
+
+<!-- trace
+title: Merging two sorted halves
+call: merge([4, 17, 29], [8, 11, 42])
+array: merged
+watch: i j
+-->
+```python
+def merge(left, right):
+    merged = []                              # the clue: a temporary list
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    merged += left[i:]
+    merged += right[j:]
+    return merged
+```
+
+*On the site, this box runs the merge one line at a time and shows every variable after each line.*
+<!-- /trace -->
+
+<details>
+<summary>The rest of merge sort</summary>
+
+```python
+def merge_sort(items):
+    if len(items) <= 1:                      # 0 or 1 items: already sorted
+        return items
+    mid = len(items) // 2                    # the clue: it halves the list
+    left = merge_sort(items[:mid])
+    right = merge_sort(items[mid:])
+    return merge(left, right)                # then merges
+```
+
+</details>
 
 **Best, average, worst:** O(n log n), always: halving gives log₂ n levels, and each level merges all n items. It needs O(n) extra memory for merging.
 
@@ -180,6 +362,30 @@ percolate    29 11 17  8  4 42     11 swaps with 29
 
 **Best, average, worst:** O(n log n): n rounds of an O(log n) percolate.
 
+<details>
+<summary>Heap sort in code</summary>
+
+```python
+def percolate_down(items, i, size):
+    while 2 * i + 1 < size:                  # the clue: 2 * i + 1 is the left child
+        child = 2 * i + 1
+        if child + 1 < size and items[child + 1] > items[child]:
+            child += 1                       # the larger child
+        if items[i] >= items[child]:
+            return
+        items[i], items[child] = items[child], items[i]
+        i = child
+
+def heap_sort(items):
+    for i in range(len(items) // 2 - 1, -1, -1):
+        percolate_down(items, i, len(items))     # build the max-heap
+    for end in range(len(items) - 1, 0, -1):
+        items[0], items[end] = items[end], items[0]
+        percolate_down(items, 0, end)
+```
+
+</details>
+
 ## Radix sort
 
 For non-negative integers, one digit at a time, ones digit first:
@@ -204,10 +410,78 @@ hundreds     2  45  66 170 802     sorted
 
 **Best, average, worst:** O(nk), where the biggest value has k digits: k passes over n items.
 
+<details>
+<summary>Radix sort in code</summary>
+
+```python
+def radix_sort(items):
+    place = 1
+    while max(items) // place > 0:           # one pass per digit
+        buckets = [[] for _ in range(10)]    # the clue: 10 buckets
+        for x in items:
+            buckets[x // place % 10].append(x)
+        items = [x for bucket in buckets for x in bucket]
+        place *= 10                          # the clue: ones, tens, hundreds
+    return items
+```
+
+</details>
+
 ## Counting and bucket sort
 
 - **Counting sort:** for integers in a small range of k values, count each value, then write each one out that many times. O(n + k) in every case.
 - **Bucket sort:** spread values into buckets by range, sort each bucket, and join them. O(n + k) best and average, when values spread evenly; O(n²) worst, when everything lands in one bucket.
+
+## Trace it yourself
+
+Each box stops before every new value so you can work it out first. When a line changes the list, the answer box starts with the old list: edit the numbers that moved. **Try other numbers** runs the same code on a different list.
+
+### One pass of bubble sort
+
+<!-- trace
+title: One pass of bubble sort
+mode: practice
+call: bubble_pass([31, 12, 45, 8])
+variant: call = bubble_pass([9, 26, 5, 14])
+array: items
+pointers: j
+watch: j
+-->
+```python
+def bubble_pass(items):
+    for j in range(len(items) - 1):
+        if items[j] > items[j + 1]:
+            items[j], items[j + 1] = items[j + 1], items[j]
+    return items
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
+
+### Insertion sort
+
+<!-- trace
+title: Insertion sort on three items
+mode: practice
+call: insertion_sort([22, 6, 13])
+variant: call = insertion_sort([15, 30, 4])
+array: items
+pointers: i j
+watch: i j value
+-->
+```python
+def insertion_sort(items):
+    for i in range(1, len(items)):
+        value = items[i]
+        j = i - 1
+        while j >= 0 and items[j] > value:
+            items[j + 1] = items[j]
+            j -= 1
+        items[j + 1] = value
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
 
 ## All sorts at a glance
 
@@ -555,5 +829,20 @@ hundreds     2  45  66 170 802     sorted
   - **a)** **A.** Few items are out of place, so insertion sort nears O(n). The other three still do O(n log n) work.
   - **b)** **B.** Heap sort is always O(n log n) and sorts in place. C needs O(n) extra memory, and D's worst case is O(n²).
   - **c)** **C.** Merge sort is always O(n log n) and stable. B has the speed but isn't stable.
+
+  </details>
+
+- **3.9** Type the list. Start from `34 9 27 5 18` each time, and separate the numbers with spaces.
+
+  **a)** What is the list after pass 1 of each sort? For insertion sort, give the list after the passes for i = 1 and i = 2.
+
+  <!-- answer:3.9a blanks: Selection sort, after pass 1 => 5 9 27 34 18 | 5,9,27,34,18; Bubble sort, after pass 1 => 9 27 5 18 34 | 9,27,5,18,34; Insertion sort, after i = 2 => 9 27 34 5 18 | 9,27,34,5,18 -->
+
+  <details>
+  <summary>Answer</summary>
+
+  - **Selection:** `5 9 27 34 18`. The smallest item, 5, swaps with the first item, 34.
+  - **Bubble:** `9 27 5 18 34`. 34 is bigger than every neighbor it meets, so it swaps its way to the end.
+  - **Insertion:** `9 27 34 5 18`. For i = 1, 9 moves in front of 34. For i = 2, 27 moves in front of 34 and stops at 9.
 
   </details>

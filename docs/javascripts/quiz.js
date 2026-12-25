@@ -298,6 +298,9 @@
     var columns = [];
     cells.forEach(function (x) { if (columns.indexOf(x.col) < 0) columns.push(x.col); });
     columns.sort(function (a, b) { return a - b; });
+    var short = !part.groups && part.answers.every(function (alts) {
+      return alts.every(function (a) { return a.length <= 5; });
+    });
     cells.forEach(function (x, i) {
       // Name the row by the cells before this one, like "a) Country names, ...".
       var rowName = Array.prototype.slice.call(x.tr.cells, 0, x.col).map(function (td) {
@@ -306,6 +309,8 @@
       var colName = heads[x.col] || "Answer";
       var options = part.groups ? part.groups[columns.indexOf(x.col)] : null;
       x.td.classList.add("quiz-cell");
+      // Every answer is a short number or word: narrow boxes keep the columns in view.
+      if (short) x.td.classList.add("quiz-cell--short");
       x.td.appendChild(slot(part, i, options, colName + ": " + rowName));
     });
     addCheckRow(part);
