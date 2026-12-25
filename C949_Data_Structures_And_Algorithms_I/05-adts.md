@@ -25,6 +25,25 @@ A stack, for example, must be "last in, first out", but it can be built on an ar
 - A **record** is the simplest data structure: a few named **fields** kept together, like a student's name, ID, and GPA. A linked list node is a record with a `data` field and a `next` field. In Python, a record is usually an object of a class.
 - Most languages supply the common ADTs in a standard library. Python has `list`, `set`, `dict`, and `deque`. C++ has the Standard Template Library (`vector`, `stack`, `queue`, `map`). Java has the Collections Framework (`List`, `Set`, `Map`, `Deque`).
 
+## Common ADTs at a glance
+
+Each ADT promises a behavior. The last column lists the data structures it's usually built on.
+
+| ADT | What it promises | Usually built on |
+|---|---|---|
+| **List** | Items in a set order. Duplicates allowed | Array, linked list |
+| **Dynamic array** | Items in a set order, reached by index, growing as you add | Array |
+| **Tuple** | An ordered, indexed group that can't be changed | Array |
+| **Stack** | Add and remove at the top only: last in, first out | Linked list, array |
+| **Queue** | Add at the back, remove from the front: first in, first out | Linked list, array |
+| **Deque** | Add and remove at both ends | Linked list, array |
+| **Bag** | No order. Duplicates allowed | Array, linked list |
+| **Set** | No order. No duplicates | Hash table, binary search tree |
+| **Priority queue** | The highest-priority item comes out first | Heap |
+| **Dictionary (map)** | Each unique key looks up a value | Hash table, binary search tree |
+
+To tell them apart, ask two questions: does order matter, and are duplicates allowed?
+
 ## The ADTs, one card each
 
 ### List
@@ -33,6 +52,13 @@ A stack, for example, must be "last in, first out", but it can be built on an ar
 - **Different:** read, insert, or remove at any index.
 - **Built on:** a dynamic array (Python) or a linked list.
 - **Python:** `a = []`, `a.append(x)`, `a.insert(i, x)`, `a.pop()` (last item), `a.pop(i)`, `a.remove(x)` (first x), `a[i]`. Costs are on [the lists page](06-lists-stacks-queues.md#arrays-and-python-lists).
+
+### Dynamic array
+
+- **What:** items in a set order, each reached by its index, with room to grow.
+- **Different:** a plain array has a fixed size. A dynamic array makes itself bigger when it fills up.
+- **Built on:** an array with spare slots. When they run out, it allocates a bigger array and copies the items over.
+- **Python:** a `list` is a dynamic array. [The lists page](06-lists-stacks-queues.md#arrays-and-python-lists) shows what growing costs.
 
 ### Tuple
 
