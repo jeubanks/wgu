@@ -220,6 +220,30 @@ swap        72 68 63 45 41 50 18 30   parent 72: stop
 ```
 <!-- /figure -->
 
+The same insert in code:
+
+<!-- trace
+title: Insert 68: percolate up
+call: insert([72, 45, 63, 30, 41, 50, 18], 68)
+array: heap
+pointers: i parent
+watch: key i parent
+-->
+```python
+def insert(heap, key):
+    heap.append(key)
+    i = len(heap) - 1
+    while i > 0:
+        parent = (i - 1) // 2
+        if heap[i] <= heap[parent]:
+            return
+        heap[i], heap[parent] = heap[parent], heap[i]
+        i = parent
+```
+
+*On the site, this box runs the insert one line at a time and shows every variable after each line.*
+<!-- /trace -->
+
 ### Remove the root: percolate down
 
 1. Save the root. It's the answer.
@@ -579,5 +603,17 @@ For a max-heap, push `-x` and negate what comes out.
   - **a)** **A.** Sorted input makes a chain, n − 1 tall. B is the average for random order.
   - **b)** **C.** Insert climbs at most the height, about log n. A is the best case, with no swaps.
   - **c)** **D.** Most nodes start near the bottom and sink only a little. B is what n separate inserts would cost.
+
+  </details>
+
+- **8.8** Type the array. A max-heap is stored as `80 55 62 31 40 50`, with the root at index 0. Start from that array each time, and separate the numbers with spaces.
+
+  <!-- answer:8.8a blanks: After inserting 70 => 80 55 70 31 40 50 62 | 80,55,70,31,40,50,62; After removing the root => 62 55 50 31 40 | 62,55,50,31,40 -->
+
+  <details>
+  <summary>Answer</summary>
+
+  - **Insert 70:** `80 55 70 31 40 50 62`. 70 is appended at index 6. Its parent, at index 2, is 62, so they swap. The next parent is 80, so it stops.
+  - **Remove the root:** `62 55 50 31 40`. The last item, 50, moves to the root. Its larger child is 62, so they swap. At index 2 it has no children left.
 
   </details>

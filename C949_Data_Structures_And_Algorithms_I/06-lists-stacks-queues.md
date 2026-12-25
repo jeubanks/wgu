@@ -496,3 +496,21 @@ Add and remove at the same end, and it acts as a stack; at opposite ends, a queu
   - **b)** **B.** No `next` is ever `None`, so A and D would loop forever.
 
   </details>
+
+- **6.9** Type the answers. These six operations run in order on an empty structure: add 4, add 9, remove, add 2, add 7, remove.
+
+  **a)** On a **queue** (add is enqueue, remove is dequeue):
+
+  <!-- answer:6.9a blanks: Second remove returns => 9; Items left, front to back => 2 7 | 2,7 -->
+
+  **b)** On a **stack** (add is push, remove is pop):
+
+  <!-- answer:6.9b blanks: Second remove returns => 7; Items left, bottom to top => 4 2 | 4,2 -->
+
+  <details>
+  <summary>Answer</summary>
+
+  - **a)** A queue removes the oldest item. The first remove returns 4 and the second returns 9, leaving 2 then 7.
+  - **b)** A stack removes the newest item. The first remove returns 9 and the second returns 7, leaving 4 under 2.
+
+  </details>

@@ -92,6 +92,33 @@ On paper, write the trace as a table with one row per check. Python's `//` divid
 
 Going left sets `high` to mid − 1, and going right sets `low` to mid + 1. The search returns the index, 3, not the value.
 
+Step through the same search. Faded cells have been ruled out:
+
+<!-- trace
+title: Binary search for 26
+call: binary_search([4, 11, 19, 26, 33, 47, 52, 64, 78], 26)
+array: items
+pointers: low mid high
+range: low high
+watch: key low high mid
+-->
+```python
+def binary_search(items, key):
+    low, high = 0, len(items) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if items[mid] < key:
+            low = mid + 1
+        elif items[mid] > key:
+            high = mid - 1
+        else:
+            return mid
+    return -1
+```
+
+*On the site, this box runs the search for 26 one line at a time and shows every variable after each line.*
+<!-- /trace -->
+
 ### Big-O
 
 Each step halves the range, so binary search makes at most **⌊log₂ n⌋ + 1** comparisons: 20 for a million items, where linear search could need a million.
@@ -116,6 +143,62 @@ def binary_search(items, key, low, high):
 ```
 
 Still O(log n) time, but the waiting calls use O(log n) stack memory where the loop uses O(1). See [tracing code](01-tracing-code.md) for recursion.
+
+## Trace it yourself
+
+Each box stops before every new value so you can work it out first. **Try other numbers** searches the same list for a different key, including one that isn't there.
+
+### Linear search
+
+<!-- trace
+title: Linear search
+mode: practice
+call: linear_search([7, 3, 9, 5], 9)
+variant: call = linear_search([7, 3, 9, 5], 4)
+array: items
+pointers: i
+watch: key i
+-->
+```python
+def linear_search(items, key):
+    for i in range(len(items)):
+        if items[i] == key:
+            return i
+    return -1
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
+
+### Binary search
+
+<!-- trace
+title: Binary search
+mode: practice
+call: binary_search([3, 9, 14, 20, 27, 35, 41], 35)
+variant: call = binary_search([3, 9, 14, 20, 27, 35, 41], 9)
+variant: call = binary_search([3, 9, 14, 20, 27, 35, 41], 30)
+array: items
+pointers: low mid high
+range: low high
+watch: key low high mid
+-->
+```python
+def binary_search(items, key):
+    low, high = 0, len(items) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if items[mid] < key:
+            low = mid + 1
+        elif items[mid] > key:
+            high = mid - 1
+        else:
+            return mid
+    return -1
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
 
 ## Interpolation search
 
@@ -403,5 +486,39 @@ Binary search with a smarter guess: it uses the key's value to estimate where it
 
   - **a)** **D.** A `lo`/`hi` range, a middle check, and one end moved past the middle, all in a `while` loop. C would call itself.
   - **b)** **C.** Each pass halves the range. B treats the `while` as running once per item.
+
+  </details>
+
+- **2.8** Fill in the trace. Binary search looks for 51 in this sorted list, using `mid = (low + high) // 2`.
+
+  <!-- figure
+  index: yes
+  row: items | 5 12 18 23 34 40 51 66
+  -->
+  ```text
+  index    0   1   2   3   4   5   6   7
+  items    5  12  18  23  34  40  51  66
+  ```
+  <!-- /figure -->
+
+  **a)** Type `low`, `high`, `mid` and `items[mid]` for each check.
+
+  | Check | low | high | mid | items[mid] |
+  |---|---|---|---|---|
+  | 1 | | | | |
+  | 2 | | | | |
+  | 3 | | | | |
+
+  <!-- answer:2.8a table: 0; 7; 3; 23; 4; 7; 5; 40; 6; 7; 6; 51 -->
+
+  **b)** What number does the search return?
+
+  <!-- answer:2.8b blanks: 6 -->
+
+  <details>
+  <summary>Answer</summary>
+
+  - **a)** Check 1: (0 + 7) // 2 = 3, and 23 is too small, so `low` = 4. Check 2: (4 + 7) // 2 = 5, and 40 is too small, so `low` = 6. Check 3: (6 + 7) // 2 = 6, and `items[6]` is 51.
+  - **b)** 6. The search returns the index where it found the key, not the key.
 
   </details>

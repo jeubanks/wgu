@@ -37,11 +37,13 @@ extra_javascript:
   - javascripts/drill.js
   - javascripts/viz.js
   - javascripts/practice.js
+  - javascripts/trace.js
 
 hooks:
   - hooks/er_diagrams.py
   - hooks/concept_diagrams.py
   - hooks/figures.py
+  - hooks/traces.py
   - hooks/details.py
   - hooks/sql_runner.py
   - hooks/quiz.py
@@ -195,6 +197,8 @@ extra:
       cards:
         pages: "[0-9][0-9]-*.md"
         label: Page
+        # Questions are numbered 3.1, 3.2, ...; section badges would reuse those numbers.
+        badges: false
         groups:
           explains: {title: Explains Algorithms, pages: [1, 2, 3, 4]}
           impact: {title: Determines Data Structure Impact, pages: [5, 6, 7, 8, 9]}

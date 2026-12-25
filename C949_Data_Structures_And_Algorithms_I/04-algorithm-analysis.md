@@ -133,6 +133,33 @@ pass 3  [1]- - - - - - -    i = 1, stop
 
 3 passes, and 2³ = 8. A loop that **multiplies or divides** its variable by a constant is O(log n); one that **adds or subtracts** a constant is O(n).
 
+Count the passes yourself. The loop below halves `i`, so doubling the start value adds only one pass:
+
+<!-- trace
+title: Count the passes of a halving loop
+mode: practice
+variant: 16 -> 32
+variant: 16 -> 10
+python:
+i = 16
+passes = 0
+while i > 1:
+    i = i // 2
+    passes = passes + 1
+print(passes)
+-->
+```
+i = 16
+passes = 0
+while i > 1
+   i = i // 2
+   passes = passes + 1
+output passes
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
+
 ### Halving inside a linear loop
 
 ```python
@@ -560,5 +587,40 @@ The same values get recomputed, and the tree nearly doubles each time n goes up 
   <summary>Answer</summary>
 
   - **B, O(n log n).** n searches, each O(log n): nested work multiplies. D treats each search as a linear scan.
+
+  </details>
+
+- **4.10** Count the work.
+
+  ```
+  count = 0
+  for i from 1 to n
+     j = 1
+     while j < n
+        count = count + 1
+        j = j * 2
+  ```
+
+  **a)** What is `count` at the end?
+
+  <!-- answer:4.10a blanks: When n = 8 => 24; When n = 16 => 64 -->
+
+  **b)** What is the Big-O?
+
+  A. O(n)
+
+  B. O(n log n)
+
+  C. O(n²)
+
+  D. O(log n)
+
+  <!-- answer:4.10b choice: B -->
+
+  <details>
+  <summary>Answer</summary>
+
+  - **a)** For n = 8, `j` takes 1, 2 and 4: 3 inner passes for each of the 8 outer passes, so 24. For n = 16, `j` takes 1, 2, 4 and 8: 4 passes times 16, so 64.
+  - **b)** **B.** The inner loop doubles `j`, so it runs log₂ n times. The outer loop runs n times, and nested work multiplies. C would need the inner loop to step by 1.
 
   </details>

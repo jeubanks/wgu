@@ -287,6 +287,44 @@ The spec lines (`tree:`, `nary:`, `btree:`, `nodes:`/`edges:`, `list:`, `heap:`,
 - **A figure in a question shows only the question's input.** Path highlights (`@h`) and highlighted cells belong in worked examples and Answer boxes.
 - Lay graphs out so no two weights sit on top of each other: bend one of a pair of opposite edges (`~-30`), or move a crossing edge's weight along it (`@0.3`).
 
+### Code traces (`hooks/traces.py`, `trace.js`)
+
+A trace block steps through code one line at a time. The build **runs** the code and records every step, so the values on the page always match the code:
+
+````markdown
+<!-- trace
+title: A while loop
+mode: practice
+variant: 7 -> 9
+python:
+total = 0
+k = 1
+while k <= 7:
+    total = total + k
+    k = k + 3
+print(total)
+-->
+```
+total = 0
+k = 1
+while k <= 7
+   total = total + k
+   k = k + 3
+output total
+```
+
+*On the site, you step through this code and type each new value before it's shown.*
+<!-- /trace -->
+````
+
+- `mode: walk` (the default) has Back and Next. `mode: practice` asks for each new value, or whether a condition is true, before showing it.
+- The code block is what readers see. For pseudocode, give the Python under `python:`, **one line per pseudocode line, in the same order**. Leave `python:` out when the block is already Python.
+- `call: Factorial(3)` traces a function call. Nested calls are drawn as a call stack.
+- `array: items` draws a list as cells; `pointers: low mid high` labels the cells those variables index; `range: low high` fades the cells outside that range. `watch: a b` picks and orders the variables.
+- `variant: 7 -> 9; 3 -> 2` adds a version with those numbers swapped everywhere. `variant: call = f([1, 2], 5)` changes only the call. Readers switch with **Try other numbers**.
+- Every option is documented at the top of `hooks/traces.py`. `python3 scripts/check_traces.py` checks the recorder on the Python you build with.
+- Worked examples get `walk`. Put `practice` traces in a "Trace it yourself" section, with code and numbers that don't appear in a question.
+
 ### C949 practice quiz (`practice.js`)
 
 `docs/javascripts/practice.js` fills `<div id="c949-quiz">` on `practice-quiz.md` with a random 10-question quiz. Each kind of question is a generator in `GEN` (a topic, a prompt, optional code, the answer, and why), built from random values with the chapters' conventions. To add a kind, add a generator and give it one of the topics in `TOPICS`. Nothing is saved; it's untimed, with instant feedback.

@@ -394,3 +394,26 @@ A key must be **hashable**, meaning immutable: numbers, strings, tuples of those
   - **c)** **A.** Order and repeats both matter. B drops repeated songs, and D can't be changed.
 
   </details>
+
+- **7.7** Fill in the table. A hash table has 11 buckets, numbered 0 to 10, and uses `key % 11` with linear probing. Insert 20, 31, 5, 42 and 16, in that order.
+
+  | Key | Home bucket | Bucket it lands in |
+  |---|---|---|
+  | 20 | | |
+  | 31 | | |
+  | 5 | | |
+  | 42 | | |
+  | 16 | | |
+
+  <!-- answer:7.7a table: 9; 9; 9; 10; 5; 5; 9; 0; 5; 6 -->
+
+  <details>
+  <summary>Answer</summary>
+
+  - 20 % 11 = 9, and bucket 9 is empty.
+  - 31 % 11 = 9, which is taken, so it goes to 10.
+  - 5 % 11 = 5, and bucket 5 is empty.
+  - 42 % 11 = 9. Buckets 9 and 10 are taken, so the probe wraps around to bucket 0.
+  - 16 % 11 = 5, which is taken, so it goes to 6.
+
+  </details>
