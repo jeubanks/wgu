@@ -13,13 +13,17 @@ After this page you can:
 | Level | What it describes | Examples |
 |---|---|---|
 | **Data type** | One kind of value | `int`, `float`, `bool`, `str` |
-| **Data structure** | How many values are laid out in memory | Array, linked list, hash table, tree, heap |
+| **Data structure** | How many values are laid out in memory | Record, array, linked list, hash table, tree, heap |
 | **Abstract data type (ADT)** | Only behavior: which operations exist and what they promise | List, stack, queue, set, dictionary |
 
 A stack, for example, must be "last in, first out", but it can be built on an array or on linked nodes. If you swap one for the other, code that uses the stack still works, but its speed may change.
 
 > [!IMPORTANT]
 > **Key idea:** An ADT says what the operations do. A data structure is one way to store the data so they work.
+
+- **Abstraction** is the name for hiding the storage behind a small set of operations. You can use an ADT without knowing how it's built. To work out how fast an operation is, though, you need to know the data structure underneath.
+- A **record** is the simplest data structure: a few named **fields** kept together, like a student's name, ID, and GPA. A linked list node is a record with a `data` field and a `next` field. In Python, a record is usually an object of a class.
+- Most languages supply the common ADTs in a standard library. Python has `list`, `set`, `dict`, and `deque`. C++ has the Standard Template Library (`vector`, `stack`, `queue`, `map`). Java has the Collections Framework (`List`, `Set`, `Map`, `Deque`).
 
 ## The ADTs, one card each
 

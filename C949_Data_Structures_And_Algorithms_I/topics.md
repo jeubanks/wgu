@@ -2,7 +2,7 @@
 
 This page lists the topics in the C949 course study guide (in your WGU course resources), grouped by the course's three competencies, and shows where this guide covers each one. Use it as a checklist: once you can explain a topic and answer its questions without looking, move on.
 
-For a quick review of what each topic costs, use the [Big-O cheat sheet](big-o.md). Topics that come up in zyBooks but aren't on the course study guide's list are in [Beyond the guide](beyond-the-guide.md).
+For a quick review of what each topic costs, use the [Big-O cheat sheet](big-o.md). Topics that come up in the course textbook but aren't on the course study guide's list are in [Beyond the guide](beyond-the-guide.md).
 
 ## Explains Algorithms
 

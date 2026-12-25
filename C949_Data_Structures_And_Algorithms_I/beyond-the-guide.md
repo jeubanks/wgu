@@ -1,6 +1,6 @@
 # Beyond the guide
 
-These come up in the zyBooks chapters but aren't in the course study guide's topic list. Know what each one is and its Big-O; you don't need to trace them step by step.
+These come up in the course textbook but aren't in the course study guide's topic list. Know what each one is and its Big-O; you don't need to trace them step by step.
 
 ## AVL trees
 
@@ -216,9 +216,29 @@ Dynamic programming solves each smaller subproblem once, saves the answer, and b
   - **If they match:** 1 + the entry up and to the left.
   - **If not:** the larger of the entry above and the entry to the left.
 
-  The bottom-right entry is the length. A **substring** instead must be unbroken, so a mismatch resets the entry to 0.
+  The bottom-right entry is the length.
 
-**Big-O:** LCS is O(NM) time and space.
+- **Longest common substring:** the longest unbroken run of characters that appears in both strings. SPOT and POTS share POT. The table is the same size, with a different rule:
+  - **If they match:** 1 + the entry up and to the left.
+  - **If not:** 0, because the run is broken.
+
+  The answer is the largest entry anywhere in the table. It marks where the shared run ends:
+
+  <!-- figure
+  grid: SPOT down the side, POTS across the top :: P O T S / S: 0 0 0 1 / P: 1 0 0 0 / O: 0 2 0 0 / T: 0 0 *3 0
+  -->
+  ```text
+       P  O  T  S
+  S    0  0  0  1
+  P    1  0  0  0
+  O    0  2  0  0
+  T    0  0  3  0     the 3 ends the run P, O, T
+  ```
+  <!-- /figure -->
+
+  Each row is filled from the row above it only, so a program can keep one row at a time and use O(M) space.
+
+**Big-O:** both tables take O(NM) time and O(NM) space. Longest common substring drops to O(M) space when it keeps one row.
 
 ## Heuristics
 
@@ -228,6 +248,20 @@ A heuristic gives up a guaranteed best answer to get a good one fast.
 - **Move-to-front:** after a linear search finds an item, move it to the front of the list. Items searched for often drift to the front and are found in few comparisons. This is a **self-adjusting** heuristic.
 
 **Big-O:** move-to-front search is O(1) best (the item is in front) and O(n) worst.
+
+## NP-complete problems
+
+Some problems have no known efficient algorithm, where efficient means polynomial time. The **NP-complete** problems are a family of them with three things in common:
+
+- Nobody has found a polynomial-time algorithm for any of them.
+- Nobody has proved that such an algorithm can't exist.
+- They stand or fall together: a polynomial-time algorithm for one would give one for all of them.
+
+**Example: the clique problem.** A graph shows who knows whom. Is there a group of K people who all know each other? Checking one proposed group is quick. Finding a group may mean trying every possible group of K, and the number of groups grows exponentially.
+
+When a problem is NP-complete, stop looking for a fast exact algorithm. Use a [heuristic](#heuristics) that finds a good answer quickly. The 0-1 knapsack problem above belongs to this family: its yes-or-no form is NP-complete.
+
+**Big-O:** the exact algorithms known take exponential time, such as O(2ⁿ).
 
 ## Recursive exploration
 
@@ -261,6 +295,7 @@ Recursion can list every possibility. Each call makes one choice, then calls its
 | Floyd-Warshall | all-pairs shortest paths | O(V³) |
 | Huffman | build the tree for k characters | O(k log k) |
 | Greedy | fractional knapsack, activity selection | O(n log n) |
-| Dynamic programming | Fibonacci with memo; LCS | O(n); O(NM) |
+| Dynamic programming | Fibonacci with memo; longest common subsequence or substring | O(n); O(NM) |
 | Heuristics | 0-1 knapsack exact vs heuristic | O(2ⁿ) vs O(n log n) |
+| NP-complete problems | best known exact algorithms | exponential, such as O(2ⁿ) |
 | Recursive exploration | permutations; subsets | O(n!); O(2ⁿ) |

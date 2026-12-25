@@ -1139,7 +1139,7 @@
           snap({ cur: c, edge: e, better: better, text: "Edge " + c + "→" + e[1] + " (weight " + e[2] + "): " + dist[c] + " + " + e[2] + " = " + nd + (better ? " beats " + fmtD(old) + ", so " + e[1] + "'s distance becomes " + nd + " and its predecessor " + c + "." : " doesn't beat " + fmtD(old) + ". No change."), code: "if " + dist[c] + " + " + e[2] + " < " + fmtD(old) + ": " + (better ? "update" : "keep") });
         });
       }
-      snap({ final: true, text: "Every vertex is done. Follow the predecessors back from the target to read its shortest path. With the unsorted list zyBooks uses, that's O(V²).", code: "" });
+      snap({ final: true, text: "Every vertex is done. Follow the predecessors back from the target to read its shortest path. With the unsorted list the course textbook uses, that's O(V²).", code: "" });
       show();
     }
     function path(f, t) { var p = [], v = +t, guard = 0; if (f.dist[v] === Infinity) return []; while (v !== null && guard++ < 10) { p.unshift(v); v = f.pred[v]; } return p; }

@@ -10,7 +10,7 @@ You can read it online at **[jeubanks.github.io/wgu](https://jeubanks.github.io/
 
 </div>
 
-> Unofficial. Not affiliated with or endorsed by Western Governors University. Always check your zyBooks chapters and course materials. Where this guide and the course disagree, the course wins.
+> Unofficial. Not affiliated with or endorsed by Western Governors University. Always check your course textbook and course materials. Where this guide and the course disagree, the course wins.
 
 ## Contents
 
@@ -32,7 +32,7 @@ You can read it online at **[jeubanks.github.io/wgu](https://jeubanks.github.io/
 
 Pages 1–4 cover **Explains Algorithms**, pages 5–9 cover **Determines Data Structure Impact**, and page 10 covers **Applies Algorithms**, which also draws on pages 1–9.
 
-[Beyond the guide](beyond-the-guide.md) briefly covers the zyBooks topics that aren't on the course study guide's list: balanced trees, B-trees, shortest paths, greedy algorithms, dynamic programming, and more. Know what each one is and what it costs.
+[Beyond the guide](beyond-the-guide.md) briefly covers the textbook topics that aren't on the course study guide's list: balanced trees, B-trees, shortest paths, greedy algorithms, dynamic programming, and more. Know what each one is and what it costs.
 
 The [Big-O cheat sheet](big-o.md) puts every structure and algorithm on one printable page, with best, average, and worst cases.
 

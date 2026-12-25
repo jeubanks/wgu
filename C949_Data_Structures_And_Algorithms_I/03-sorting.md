@@ -204,7 +204,7 @@ def shell_sort(items, gaps):                 # gaps like [3, 1], largest first
 > [!IMPORTANT]
 > **Key idea:** The pivots set quicksort's speed: it's fast when they split the list near the middle, and slow when the splits are lopsided.
 
-1. Pick a **pivot**. Many books use the last item; zyBooks and these pages use the **middle** item, at (low + high) // 2.
+1. Pick a **pivot**. Many books use the last item; the course textbook and these pages use the **middle** item, at (low + high) // 2.
 2. **Partition**: move smaller values to the left and larger values to the right.
 3. Quicksort each side.
 

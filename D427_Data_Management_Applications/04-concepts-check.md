@@ -65,7 +65,7 @@ After this part you can:
   <summary>Answer</summary>
 
   - **a)** DDL: `CREATE TABLE`, `ALTER TABLE`, `CREATE INDEX`, `DROP VIEW`, `CREATE VIEW`, `TRUNCATE TABLE`. DML: `INSERT`, `UPDATE`, `DELETE`.
-  - `SELECT`: zyBooks files it under DQL (Data Query Language), and many sources group it with DML. Either label is fine. It is never DDL.
+  - `SELECT`: the course textbook files it under DQL (Data Query Language), and many sources group it with DML. Either label is fine. It is never DDL.
   - **b)** `UPDATE`
   - **c)** `ALTER TABLE`
   - **d)** **A.** DDL defines the structure, and DML manages the data inside it.
