@@ -355,6 +355,7 @@ Add both capitalizations if a term starts sentences (`*[cardinality]:` and `*[Ca
 - `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` become callout boxes.
 - `> [!IMPORTANT]` whose first line starts with `**Key idea:**` becomes a Key idea box in the page's competency color (one per teaching section on C949 topic pages; never one that answers a question on the page).
 - `<a href="file.sql" download>` becomes a download link that works from any page.
+- Text between `<!-- github-only -->` and `<!-- /github-only -->` (each on its own line) is left out of the site. Use it for a line that sends GitHub readers to the site, which would otherwise point the site at itself.
 
 ## Rules
 

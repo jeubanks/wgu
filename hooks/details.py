@@ -10,6 +10,8 @@
 - GitHub alerts (`> [!NOTE]`, `> [!TIP]`, ...) become Material admonitions.
 - `<a href="file" download>` becomes a Markdown link with a download attribute,
   because MkDocs only adjusts Markdown link paths for each page's URL.
+- Text between `<!-- github-only -->` and `<!-- /github-only -->` is left out of
+  the site. Use it for lines that send GitHub readers to the site.
 """
 import re
 
@@ -104,5 +106,12 @@ def _downloads(markdown):
     return DOWNLOAD.sub(_download_link, markdown)
 
 
+# Text between these comments is for readers on GitHub ("read this on the site"),
+# and would point the site at itself, so the site leaves it out.
+GITHUB_ONLY = re.compile(r"^[ \t]*<!-- github-only -->[ \t]*\n.*?^[ \t]*<!-- /github-only -->[ \t]*\n?",
+                         re.MULTILINE | re.DOTALL)
+
+
 def on_page_markdown(markdown, **kwargs):
+    markdown = GITHUB_ONLY.sub("", markdown)
     return BLOCK.sub(_convert, _gfm_fixes(_alerts(_downloads(markdown))))
