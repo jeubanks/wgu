@@ -38,6 +38,7 @@ Nothing here yet.
 
 ## Done
 
+- The C949 Contents page and the D427 Setup page no longer tell site readers to "read it online" at the site they're already on. Those lines sit between `<!-- github-only -->` comments, which the build leaves out (hooks/details.py) (#PR)
 - C949 page 5: a "Common ADTs at a glance" table (each ADT, what it promises, and what it's usually built on) above the cards, and a card for the dynamic array, which was only mentioned in passing (#86)
 - C949 page 4: the six characteristics of an algorithm by name, a table of algorithm kinds (brute force, divide and conquer, recursive, greedy, dynamic programming, backtracking, randomized) linked to where the guide uses each, and definitions of time and space complexity (#85)
 - C949 against chapter 1 of the course textbook: page 4 defines a computational problem and an efficient (polynomial-time) algorithm, page 5 names abstraction, defines a record, and lists the Python, C++ and Java libraries, and Beyond the guide gains NP-complete problems and a worked longest common substring table (#84)

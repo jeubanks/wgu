@@ -2,7 +2,9 @@
 
 Hands-on SQL practice for WGU **D427 Data Management – Applications**, run against a real MySQL 8.4 server, either in a Docker container or installed on your computer.
 
+<!-- github-only -->
 Read the exercises online at **[jeubanks.github.io/wgu](https://jeubanks.github.io/wgu/d427/exercises/)**.
+<!-- /github-only -->
 
 151 exercises cover the D427 skills: querying, built-in functions, aggregation, joins, subqueries, inserting/updating/deleting data, creating and altering tables with constraints, views, indexes, and turning a design into tables.
 

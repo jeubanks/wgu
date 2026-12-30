@@ -2,7 +2,9 @@
 
 A concise study guide for WGU's C949 Data Structures and Algorithms I, organized by the three competencies in the course study guide. Each page explains one group of topics in plain words, with a drawn example and best, average, and worst-case Big-O. Each page ends with questions so you can check yourself.
 
+<!-- github-only -->
 You can read it online at **[jeubanks.github.io/wgu](https://jeubanks.github.io/wgu/c949/)**. On the site, the questions check your answers, and you can track which ones you've finished.
+<!-- /github-only -->
 
 <div class="viz" data-viz="cost-spectrum" markdown>
 
